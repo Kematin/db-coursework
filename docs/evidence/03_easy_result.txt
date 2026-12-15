@@ -1,0 +1,8 @@
+SET
+ species 
+---------
+ cat
+ dog
+ rabbit
+(3 rows)
+

@@ -1,0 +1,6 @@
+SET
+ active_count | known_age_count | unknown_age_count | average_age_months 
+--------------+-----------------+-------------------+--------------------
+           22 |              19 |                 3 |              52.26
+(1 row)
+

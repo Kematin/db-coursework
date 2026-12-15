@@ -1,0 +1,8 @@
+ relation | count 
+----------+-------
+ account  |    18
+ pet      |    24
+ swipe    |    48
+ meeting  |    12
+(4 rows)
+

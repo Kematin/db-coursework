@@ -1,0 +1,37 @@
+                                                                 QUERY PLAN                                                                 
+--------------------------------------------------------------------------------------------------------------------------------------------
+ Incremental Sort  (cost=4.21..5.61 rows=22 width=34) (actual time=0.114..0.116 rows=22 loops=1)
+   Sort Key: popularity.species, (rank() OVER (?)), popularity.pet_id
+   Presorted Key: popularity.species
+   Full-sort Groups: 1  Sort Method: quicksort  Average Memory: 26kB  Peak Memory: 26kB
+   Buffers: shared hit=8
+   ->  WindowAgg  (cost=4.18..4.62 rows=22 width=34) (actual time=0.085..0.093 rows=22 loops=1)
+         Buffers: shared hit=2
+         ->  Sort  (cost=4.18..4.24 rows=22 width=26) (actual time=0.082..0.083 rows=22 loops=1)
+               Sort Key: popularity.species, popularity.likes DESC
+               Sort Method: quicksort  Memory: 26kB
+               Buffers: shared hit=2
+               ->  Subquery Scan on popularity  (cost=3.47..3.69 rows=22 width=26) (actual time=0.044..0.048 rows=22 loops=1)
+                     Buffers: shared hit=2
+                     ->  HashAggregate  (cost=3.47..3.69 rows=22 width=26) (actual time=0.044..0.046 rows=22 loops=1)
+                           Group Key: p.pet_id
+                           Batches: 1  Memory Usage: 24kB
+                           Buffers: shared hit=2
+                           ->  Hash Right Join  (cost=1.51..3.14 rows=44 width=31) (actual time=0.025..0.035 rows=58 loops=1)
+                                 Hash Cond: (s.pet_id = p.pet_id)
+                                 Buffers: shared hit=2
+                                 ->  Seq Scan on swipe s  (cost=0.00..1.48 rows=48 width=21) (actual time=0.002..0.003 rows=48 loops=1)
+                                       Buffers: shared hit=1
+                                 ->  Hash  (cost=1.24..1.24 rows=22 width=18) (actual time=0.011..0.011 rows=22 loops=1)
+                                       Buckets: 1024  Batches: 1  Memory Usage: 10kB
+                                       Buffers: shared hit=1
+                                       ->  Seq Scan on pet p  (cost=0.00..1.24 rows=22 width=18) (actual time=0.004..0.007 rows=22 loops=1)
+                                             Filter: is_active
+                                             Rows Removed by Filter: 2
+                                             Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=216
+ Planning Time: 0.535 ms
+ Execution Time: 0.200 ms
+(33 rows)
+

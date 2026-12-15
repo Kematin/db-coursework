@@ -1,0 +1,31 @@
+BEGIN
+DROP INDEX
+                                                                             QUERY PLAN                                                                             
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=29.62..29.67 rows=22 width=48) (actual time=0.269..0.271 rows=22 loops=1)
+   Sort Key: p.pet_id
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=32
+   ->  Nested Loop Left Join  (cost=1.25..29.12 rows=22 width=48) (actual time=0.083..0.219 rows=22 loops=1)
+         Buffers: shared hit=29
+         ->  Seq Scan on pet p  (cost=0.00..1.24 rows=22 width=14) (actual time=0.010..0.017 rows=22 loops=1)
+               Filter: is_active
+               Rows Removed by Filter: 2
+               Buffers: shared hit=1
+         ->  Limit  (cost=1.25..1.26 rows=1 width=34) (actual time=0.009..0.009 rows=0 loops=22)
+               Buffers: shared hit=28
+               ->  Sort  (cost=1.25..1.26 rows=1 width=34) (actual time=0.008..0.008 rows=0 loops=22)
+                     Sort Key: (lower(m.period)), m.meeting_id
+                     Sort Method: quicksort  Memory: 25kB
+                     Buffers: shared hit=28
+                     ->  Seq Scan on meeting m  (cost=0.00..1.24 rows=1 width=34) (actual time=0.004..0.004 rows=0 loops=22)
+                           Filter: ((pet_id = p.pet_id) AND (status = 'scheduled'::text) AND (lower(period) >= '2026-04-07 00:00:00+00'::timestamp with time zone))
+                           Rows Removed by Filter: 12
+                           Buffers: shared hit=25
+ Planning:
+   Buffers: shared hit=218
+ Planning Time: 0.793 ms
+ Execution Time: 0.356 ms
+(24 rows)
+
+ROLLBACK

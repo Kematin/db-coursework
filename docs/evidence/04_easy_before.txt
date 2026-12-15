@@ -1,0 +1,17 @@
+BEGIN
+DROP INDEX
+                                             QUERY PLAN                                              
+-----------------------------------------------------------------------------------------------------
+ Aggregate  (cost=1.41..1.42 rows=1 width=56) (actual time=0.028..0.028 rows=1 loops=1)
+   Buffers: shared hit=1
+   ->  Seq Scan on pet  (cost=0.00..1.24 rows=22 width=2) (actual time=0.005..0.008 rows=22 loops=1)
+         Filter: is_active
+         Rows Removed by Filter: 2
+         Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=71
+ Planning Time: 0.299 ms
+ Execution Time: 0.118 ms
+(10 rows)
+
+ROLLBACK

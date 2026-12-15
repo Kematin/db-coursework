@@ -1,0 +1,29 @@
+BEGIN
+DROP INDEX
+                                                       QUERY PLAN                                                       
+------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=2.90..2.92 rows=10 width=43) (actual time=0.049..0.050 rows=12 loops=1)
+   Sort Key: p.pet_id
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=5
+   ->  Hash Join  (cost=1.39..2.73 rows=10 width=43) (actual time=0.025..0.029 rows=12 loops=1)
+         Hash Cond: (p.account_id = a.account_id)
+         Buffers: shared hit=2
+         ->  Seq Scan on pet p  (cost=0.00..1.30 rows=11 width=22) (actual time=0.005..0.007 rows=12 loops=1)
+               Filter: (is_active AND (species = 'cat'::text))
+               Rows Removed by Filter: 12
+               Buffers: shared hit=1
+         ->  Hash  (cost=1.18..1.18 rows=17 width=37) (actual time=0.008..0.009 rows=17 loops=1)
+               Buckets: 1024  Batches: 1  Memory Usage: 10kB
+               Buffers: shared hit=1
+               ->  Seq Scan on account a  (cost=0.00..1.18 rows=17 width=37) (actual time=0.001..0.003 rows=17 loops=1)
+                     Filter: is_active
+                     Rows Removed by Filter: 1
+                     Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=151
+ Planning Time: 0.505 ms
+ Execution Time: 0.102 ms
+(22 rows)
+
+ROLLBACK

@@ -1,0 +1,27 @@
+SET
+ pet_id |  name  | meeting_id |       starts_at        |     location      
+--------+--------+------------+------------------------+-------------------
+      1 | Pet 1  |         11 | 2026-04-11 10:00:00+00 | Adoption center 3
+      2 | Pet 2  |            |                        | 
+      3 | Pet 3  |            |                        | 
+      4 | Pet 4  |            |                        | 
+      5 | Pet 5  |            |                        | 
+      6 | Pet 6  |            |                        | 
+      7 | Pet 7  |          7 | 2026-04-07 10:00:00+00 | Adoption center 2
+      8 | Pet 8  |            |                        | 
+      9 | Pet 9  |          9 | 2026-04-09 10:00:00+00 | Adoption center 1
+     10 | Pet 10 |         10 | 2026-04-10 10:00:00+00 | Adoption center 2
+     11 | Pet 11 |            |                        | 
+     12 | Pet 12 |            |                        | 
+     13 | Pet 13 |            |                        | 
+     14 | Pet 14 |            |                        | 
+     15 | Pet 15 |            |                        | 
+     16 | Pet 16 |            |                        | 
+     17 | Pet 17 |            |                        | 
+     18 | Pet 18 |            |                        | 
+     19 | Pet 19 |            |                        | 
+     21 | Pet 21 |            |                        | 
+     22 | Pet 22 |            |                        | 
+     23 | Pet 23 |            |                        | 
+(22 rows)
+

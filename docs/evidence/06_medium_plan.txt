@@ -1,0 +1,28 @@
+                                                          QUERY PLAN                                                          
+------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=3.38..3.42 rows=18 width=25) (actual time=0.077..0.078 rows=18 loops=1)
+   Sort Key: (count(p.pet_id)) DESC, a.account_id
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=5
+   ->  HashAggregate  (cost=2.82..3.00 rows=18 width=25) (actual time=0.039..0.042 rows=18 loops=1)
+         Group Key: a.account_id
+         Batches: 1  Memory Usage: 24kB
+         Buffers: shared hit=2
+         ->  Hash Right Join  (cost=1.41..2.71 rows=22 width=25) (actual time=0.026..0.033 rows=30 loops=1)
+               Hash Cond: (p.account_id = a.account_id)
+               Buffers: shared hit=2
+               ->  Seq Scan on pet p  (cost=0.00..1.24 rows=22 width=16) (actual time=0.003..0.005 rows=22 loops=1)
+                     Filter: is_active
+                     Rows Removed by Filter: 2
+                     Buffers: shared hit=1
+               ->  Hash  (cost=1.18..1.18 rows=18 width=17) (actual time=0.011..0.011 rows=18 loops=1)
+                     Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                     Buffers: shared hit=1
+                     ->  Seq Scan on account a  (cost=0.00..1.18 rows=18 width=17) (actual time=0.005..0.006 rows=18 loops=1)
+                           Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=191
+ Planning Time: 0.651 ms
+ Execution Time: 0.183 ms
+(24 rows)
+

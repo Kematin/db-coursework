@@ -1,0 +1,52 @@
+                                                                    QUERY PLAN                                                                    
+--------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=6.54..6.55 rows=1 width=22) (actual time=0.086..0.087 rows=3 loops=1)
+   Buffers: shared hit=7
+   ->  Sort  (cost=6.54..6.55 rows=1 width=22) (actual time=0.085..0.086 rows=3 loops=1)
+         Sort Key: (COALESCE((count(*) FILTER (WHERE (swipe.direction = 'like'::text))), '0'::bigint)) DESC, p.pet_id
+         Sort Method: quicksort  Memory: 25kB
+         Buffers: shared hit=7
+         ->  Hash Join  (cost=5.28..6.53 rows=1 width=22) (actual time=0.067..0.070 rows=4 loops=1)
+               Hash Cond: (owner.account_id = p.account_id)
+               Buffers: shared hit=4
+               ->  Seq Scan on account owner  (cost=0.00..1.18 rows=17 width=8) (actual time=0.003..0.005 rows=17 loops=1)
+                     Filter: is_active
+                     Rows Removed by Filter: 1
+                     Buffers: shared hit=1
+               ->  Hash  (cost=5.27..5.27 rows=1 width=30) (actual time=0.056..0.056 rows=4 loops=1)
+                     Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                     Buffers: shared hit=3
+                     ->  Hash Right Join  (cost=4.97..5.27 rows=1 width=30) (actual time=0.051..0.054 rows=4 loops=1)
+                           Hash Cond: (swipe.pet_id = p.pet_id)
+                           Buffers: shared hit=3
+                           ->  HashAggregate  (cost=1.84..1.96 rows=12 width=16) (actual time=0.012..0.013 rows=12 loops=1)
+                                 Group Key: swipe.pet_id
+                                 Batches: 1  Memory Usage: 24kB
+                                 Buffers: shared hit=1
+                                 ->  Seq Scan on swipe  (cost=0.00..1.48 rows=48 width=13) (actual time=0.001..0.002 rows=48 loops=1)
+                                       Buffers: shared hit=1
+                           ->  Hash  (cost=3.12..3.12 rows=1 width=22) (actual time=0.029..0.029 rows=4 loops=1)
+                                 Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                 Buffers: shared hit=2
+                                 ->  Hash Right Join  (cost=1.50..3.12 rows=1 width=22) (actual time=0.026..0.027 rows=4 loops=1)
+                                       Hash Cond: (seen.pet_id = p.pet_id)
+                                       Filter: (seen.swipe_id IS NULL)
+                                       Rows Removed by Filter: 8
+                                       Buffers: shared hit=2
+                                       ->  Seq Scan on swipe seen  (cost=0.00..1.60 rows=8 width=16) (actual time=0.002..0.003 rows=8 loops=1)
+                                             Filter: (account_id = 11)
+                                             Rows Removed by Filter: 40
+                                             Buffers: shared hit=1
+                                       ->  Hash  (cost=1.36..1.36 rows=11 width=22) (actual time=0.010..0.010 rows=12 loops=1)
+                                             Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                             Buffers: shared hit=1
+                                             ->  Seq Scan on pet p  (cost=0.00..1.36 rows=11 width=22) (actual time=0.003..0.005 rows=12 loops=1)
+                                                   Filter: (is_active AND (account_id <> 11) AND (species = 'cat'::text))
+                                                   Rows Removed by Filter: 12
+                                                   Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=272
+ Planning Time: 0.732 ms
+ Execution Time: 0.165 ms
+(48 rows)
+

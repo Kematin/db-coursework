@@ -1,0 +1,42 @@
+erDiagram
+    account ||--o{ pet : publishes
+    account ||--o{ swipe : makes
+    pet ||--o{ swipe : receives
+    account ||--o{ meeting : attends
+    pet ||--o{ meeting : participates
+    account {
+        bigint account_id PK
+        text email UK
+        text first_name
+        text last_name
+        text bio
+        boolean is_active
+        timestamptz created_at
+    }
+    pet {
+        bigint pet_id PK
+        bigint account_id FK
+        text name
+        text species
+        smallint age_months
+        text bio
+        boolean is_active
+        timestamptz created_at
+    }
+    swipe {
+        bigint swipe_id PK
+        bigint account_id FK
+        bigint pet_id FK
+        text direction
+        timestamptz created_at
+    }
+    meeting {
+        bigint meeting_id PK
+        bigint account_id FK
+        bigint pet_id FK
+        tstzrange period
+        text status
+        text location
+        text notes
+        timestamptz created_at
+    }

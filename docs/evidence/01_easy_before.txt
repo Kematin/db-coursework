@@ -1,0 +1,19 @@
+BEGIN
+DROP INDEX
+                                              QUERY PLAN                                              
+------------------------------------------------------------------------------------------------------
+ Sort  (cost=1.46..1.47 rows=4 width=16) (actual time=0.034..0.035 rows=10 loops=1)
+   Sort Key: age_months, pet_id
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=7
+   ->  Seq Scan on pet  (cost=0.00..1.42 rows=4 width=16) (actual time=0.010..0.012 rows=10 loops=1)
+         Filter: (is_active AND (age_months >= 0) AND (age_months <= 36) AND (species = 'cat'::text))
+         Rows Removed by Filter: 14
+         Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=102
+ Planning Time: 0.426 ms
+ Execution Time: 0.089 ms
+(12 rows)
+
+ROLLBACK
