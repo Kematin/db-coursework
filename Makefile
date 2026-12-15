@@ -2,7 +2,7 @@ DB_NAME ?= r.agishev
 DC = docker compose
 PSQL = $(DC) exec -T db psql -X -U coursework -v ON_ERROR_STOP=1
 
-.PHONY: db check dump restore evidence report stop
+.PHONY: db check dump restore evidence stop
 # Имя передаётся psql как quoted identifier, не интерполируется в SQL.
 db:
 	$(DC) up -d --wait
@@ -23,9 +23,6 @@ restore:
 
 evidence:
 	python3 scripts/evidence.py --docker --database '$(DB_NAME)'
-
-report:
-	python3 scripts/report.py
 
 stop:
 	$(DC) down
