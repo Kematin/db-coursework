@@ -17,7 +17,8 @@ def run(sql):
 out = ROOT / 'docs' / 'evidence'
 out.mkdir(parents=True, exist_ok=True)
 (out / 'version.txt').write_text(run('SELECT version();'))
-(out / 'counts.txt').write_text(run("SELECT 'account' AS relation, count(*) FROM account UNION ALL SELECT 'pet', count(*) FROM pet UNION ALL SELECT 'swipe', count(*) FROM swipe UNION ALL SELECT 'meeting', count(*) FROM meeting;"))
+counts = run("SELECT 'account' AS relation, count(*) FROM account UNION ALL SELECT 'pet', count(*) FROM pet UNION ALL SELECT 'pet_photo', count(*) FROM pet_photo UNION ALL SELECT 'swipe', count(*) FROM swipe UNION ALL SELECT 'meeting', count(*) FROM meeting;")
+(out / 'counts.txt').write_text('\n'.join(line.rstrip() for line in counts.splitlines()) + '\n')
 for path in sorted((ROOT / 'queries').glob('*.sql')):
     sql = path.read_text()
     (out / (path.stem + '_result.txt')).write_text(run("SET TIME ZONE 'UTC';\n" + sql))

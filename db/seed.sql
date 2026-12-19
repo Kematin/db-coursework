@@ -14,6 +14,18 @@ SELECT 1 + (n - 1) % 10, 'Pet ' || n,
        n NOT IN (20, 24), timestamptz '2026-02-01 10:00+00' + n * interval '1 day'
 FROM generate_series(1, 24) AS g(n);
 
+-- URLs are fictional examples; several pets have two photos, and four have none.
+INSERT INTO pet_photo (pet_id, url, sort_order, caption, created_at)
+SELECT pet_id, 'https://example.org/pets/' || pet_id || '/1.jpg', 1,
+       CASE WHEN pet_id % 4 = 0 THEN NULL ELSE 'Portrait of ' || name END,
+       timestamptz '2026-03-01 09:00+00'
+FROM pet WHERE pet_id <= 20;
+
+INSERT INTO pet_photo (pet_id, url, sort_order, caption, created_at)
+SELECT pet_id, 'https://example.org/pets/' || pet_id || '/2.jpg', 2,
+       'Playing', timestamptz '2026-03-02 09:00+00'
+FROM pet WHERE pet_id <= 6;
+
 INSERT INTO swipe (account_id, pet_id, direction, created_at)
 SELECT a, p, CASE WHEN (a + p) % 4 = 0 THEN 'dislike' ELSE 'like' END,
        timestamptz '2026-03-01 12:00+00' + (a + p) * interval '1 hour'

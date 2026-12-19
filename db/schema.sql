@@ -33,6 +33,22 @@ CREATE TABLE pet (
     CONSTRAINT fk_pet_account FOREIGN KEY (account_id) REFERENCES account (account_id) ON DELETE RESTRICT ON UPDATE CASCADE
 );
 
+CREATE TABLE pet_photo (
+    pet_photo_id bigint GENERATED ALWAYS AS IDENTITY,
+    pet_id bigint NOT NULL,
+    url text NOT NULL,
+    sort_order smallint NOT NULL,
+    caption text,
+    created_at timestamptz NOT NULL DEFAULT now(),
+    CONSTRAINT pk_pet_photo PRIMARY KEY (pet_photo_id),
+    CONSTRAINT uq_pet_photo_order UNIQUE (pet_id, sort_order),
+    CONSTRAINT uq_pet_photo_url UNIQUE (pet_id, url),
+    CONSTRAINT ck_pet_photo_url CHECK (length(url) <= 2048 AND url ~ '^https://[^[:space:]]+$'),
+    CONSTRAINT ck_pet_photo_sort_order CHECK (sort_order > 0),
+    CONSTRAINT ck_pet_photo_caption CHECK (caption IS NULL OR length(caption) <= 200),
+    CONSTRAINT fk_pet_photo_pet FOREIGN KEY (pet_id) REFERENCES pet (pet_id) ON DELETE CASCADE ON UPDATE CASCADE
+);
+
 CREATE TABLE swipe (
     swipe_id bigint GENERATED ALWAYS AS IDENTITY,
     account_id bigint NOT NULL,
@@ -67,7 +83,7 @@ CREATE TABLE meeting (
     CONSTRAINT ex_meeting_account_period EXCLUDE USING gist (account_id WITH =, period WITH &&) WHERE (status <> 'cancelled')
 );
 
--- B-tree FK indexes: UNIQUE already covers swipe.account_id and meeting.account_id.
+-- B-tree FK indexes: UNIQUE already covers pet_photo.pet_id, swipe.account_id and meeting.account_id.
 -- Partial GiST indexes do not cover cancelled meetings, so pet_id needs a full index.
 CREATE INDEX ix_pet_account ON pet (account_id);
 CREATE INDEX ix_swipe_pet ON swipe (pet_id);

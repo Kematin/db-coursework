@@ -1,8 +1,9 @@
- relation | count 
-----------+-------
- account  |    18
- pet      |    24
- swipe    |    48
- meeting  |    12
-(4 rows)
+ relation  | count
+-----------+-------
+ account   |    18
+ pet       |    24
+ pet_photo |    26
+ swipe     |    48
+ meeting   |    12
+(5 rows)
 

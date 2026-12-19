@@ -1,5 +1,6 @@
 erDiagram
     account ||--o{ pet : publishes
+    pet ||--o{ pet_photo : has
     account ||--o{ swipe : makes
     pet ||--o{ swipe : receives
     account ||--o{ meeting : attends
@@ -21,6 +22,14 @@ erDiagram
         smallint age_months
         text bio
         boolean is_active
+        timestamptz created_at
+    }
+    pet_photo {
+        bigint pet_photo_id PK
+        bigint pet_id FK
+        text url
+        smallint sort_order
+        text caption
         timestamptz created_at
     }
     swipe {

@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict OVb1aVb7QCzD7XcKB5F72eJyrJmYf7wW52IQhXjoA8fcpEz5LGjBJS8byKClPCh
+\restrict BD7rBKEeS9Z1Q6h86uCxA7EXlnAYZVu4pisTfEYM4CHUZMmdkPXLgDc7qBOORwc
 
 -- Dumped from database version 17.12 (Debian 17.12-1.pgdg13+1)
 -- Dumped by pg_dump version 17.12 (Debian 17.12-1.pgdg13+1)
@@ -27,9 +27,9 @@ DROP DATABASE IF EXISTS "r.agishev";
 CREATE DATABASE "r.agishev" WITH TEMPLATE = template0 ENCODING = 'UTF8' LOCALE_PROVIDER = libc LOCALE = 'en_US.utf8';
 
 
-\unrestrict OVb1aVb7QCzD7XcKB5F72eJyrJmYf7wW52IQhXjoA8fcpEz5LGjBJS8byKClPCh
+\unrestrict BD7rBKEeS9Z1Q6h86uCxA7EXlnAYZVu4pisTfEYM4CHUZMmdkPXLgDc7qBOORwc
 \connect "r.agishev"
-\restrict OVb1aVb7QCzD7XcKB5F72eJyrJmYf7wW52IQhXjoA8fcpEz5LGjBJS8byKClPCh
+\restrict BD7rBKEeS9Z1Q6h86uCxA7EXlnAYZVu4pisTfEYM4CHUZMmdkPXLgDc7qBOORwc
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -163,6 +163,37 @@ ALTER TABLE public.pet ALTER COLUMN pet_id ADD GENERATED ALWAYS AS IDENTITY (
 
 
 --
+-- Name: pet_photo; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.pet_photo (
+    pet_photo_id bigint NOT NULL,
+    pet_id bigint NOT NULL,
+    url text NOT NULL,
+    sort_order smallint NOT NULL,
+    caption text,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    CONSTRAINT ck_pet_photo_caption CHECK (((caption IS NULL) OR (length(caption) <= 200))),
+    CONSTRAINT ck_pet_photo_sort_order CHECK ((sort_order > 0)),
+    CONSTRAINT ck_pet_photo_url CHECK (((length(url) <= 2048) AND (url ~ '^https://[^[:space:]]+$'::text)))
+);
+
+
+--
+-- Name: pet_photo_pet_photo_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+ALTER TABLE public.pet_photo ALTER COLUMN pet_photo_id ADD GENERATED ALWAYS AS IDENTITY (
+    SEQUENCE NAME public.pet_photo_pet_photo_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1
+);
+
+
+--
 -- Name: swipe; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -269,6 +300,40 @@ COPY public.pet (pet_id, account_id, name, species, age_months, bio, is_active, 
 
 
 --
+-- Data for Name: pet_photo; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+COPY public.pet_photo (pet_photo_id, pet_id, url, sort_order, caption, created_at) FROM stdin;
+1	1	https://example.org/pets/1/1.jpg	1	Portrait of Pet 1	2026-03-01 09:00:00+00
+2	2	https://example.org/pets/2/1.jpg	1	Portrait of Pet 2	2026-03-01 09:00:00+00
+3	3	https://example.org/pets/3/1.jpg	1	Portrait of Pet 3	2026-03-01 09:00:00+00
+4	4	https://example.org/pets/4/1.jpg	1	\N	2026-03-01 09:00:00+00
+5	5	https://example.org/pets/5/1.jpg	1	Portrait of Pet 5	2026-03-01 09:00:00+00
+6	6	https://example.org/pets/6/1.jpg	1	Portrait of Pet 6	2026-03-01 09:00:00+00
+7	7	https://example.org/pets/7/1.jpg	1	Portrait of Pet 7	2026-03-01 09:00:00+00
+8	8	https://example.org/pets/8/1.jpg	1	\N	2026-03-01 09:00:00+00
+9	9	https://example.org/pets/9/1.jpg	1	Portrait of Pet 9	2026-03-01 09:00:00+00
+10	10	https://example.org/pets/10/1.jpg	1	Portrait of Pet 10	2026-03-01 09:00:00+00
+11	11	https://example.org/pets/11/1.jpg	1	Portrait of Pet 11	2026-03-01 09:00:00+00
+12	12	https://example.org/pets/12/1.jpg	1	\N	2026-03-01 09:00:00+00
+13	13	https://example.org/pets/13/1.jpg	1	Portrait of Pet 13	2026-03-01 09:00:00+00
+14	14	https://example.org/pets/14/1.jpg	1	Portrait of Pet 14	2026-03-01 09:00:00+00
+15	15	https://example.org/pets/15/1.jpg	1	Portrait of Pet 15	2026-03-01 09:00:00+00
+16	16	https://example.org/pets/16/1.jpg	1	\N	2026-03-01 09:00:00+00
+17	17	https://example.org/pets/17/1.jpg	1	Portrait of Pet 17	2026-03-01 09:00:00+00
+18	18	https://example.org/pets/18/1.jpg	1	Portrait of Pet 18	2026-03-01 09:00:00+00
+19	19	https://example.org/pets/19/1.jpg	1	Portrait of Pet 19	2026-03-01 09:00:00+00
+20	20	https://example.org/pets/20/1.jpg	1	\N	2026-03-01 09:00:00+00
+21	1	https://example.org/pets/1/2.jpg	2	Playing	2026-03-02 09:00:00+00
+22	2	https://example.org/pets/2/2.jpg	2	Playing	2026-03-02 09:00:00+00
+23	3	https://example.org/pets/3/2.jpg	2	Playing	2026-03-02 09:00:00+00
+24	4	https://example.org/pets/4/2.jpg	2	Playing	2026-03-02 09:00:00+00
+25	5	https://example.org/pets/5/2.jpg	2	Playing	2026-03-02 09:00:00+00
+26	6	https://example.org/pets/6/2.jpg	2	Playing	2026-03-02 09:00:00+00
+\.
+
+
+--
 -- Data for Name: swipe; Type: TABLE DATA; Schema: public; Owner: -
 --
 
@@ -328,28 +393,35 @@ COPY public.swipe (swipe_id, account_id, pet_id, direction, created_at) FROM std
 -- Name: account_account_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.account_account_id_seq', 19, true);
+SELECT pg_catalog.setval('public.account_account_id_seq', 18, true);
 
 
 --
 -- Name: meeting_meeting_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.meeting_meeting_id_seq', 16, true);
+SELECT pg_catalog.setval('public.meeting_meeting_id_seq', 12, true);
 
 
 --
 -- Name: pet_pet_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.pet_pet_id_seq', 26, true);
+SELECT pg_catalog.setval('public.pet_pet_id_seq', 24, true);
+
+
+--
+-- Name: pet_photo_pet_photo_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+--
+
+SELECT pg_catalog.setval('public.pet_photo_pet_photo_id_seq', 26, true);
 
 
 --
 -- Name: swipe_swipe_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.swipe_swipe_id_seq', 49, true);
+SELECT pg_catalog.setval('public.swipe_swipe_id_seq', 48, true);
 
 
 --
@@ -393,6 +465,14 @@ ALTER TABLE ONLY public.pet
 
 
 --
+-- Name: pet_photo pk_pet_photo; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.pet_photo
+    ADD CONSTRAINT pk_pet_photo PRIMARY KEY (pet_photo_id);
+
+
+--
 -- Name: swipe pk_swipe; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -414,6 +494,22 @@ ALTER TABLE ONLY public.account
 
 ALTER TABLE ONLY public.meeting
     ADD CONSTRAINT uq_meeting_account_pet_period UNIQUE (account_id, pet_id, period);
+
+
+--
+-- Name: pet_photo uq_pet_photo_order; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.pet_photo
+    ADD CONSTRAINT uq_pet_photo_order UNIQUE (pet_id, sort_order);
+
+
+--
+-- Name: pet_photo uq_pet_photo_url; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.pet_photo
+    ADD CONSTRAINT uq_pet_photo_url UNIQUE (pet_id, url);
 
 
 --
@@ -477,6 +573,14 @@ ALTER TABLE ONLY public.pet
 
 
 --
+-- Name: pet_photo fk_pet_photo_pet; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.pet_photo
+    ADD CONSTRAINT fk_pet_photo_pet FOREIGN KEY (pet_id) REFERENCES public.pet(pet_id) ON UPDATE CASCADE ON DELETE CASCADE;
+
+
+--
 -- Name: swipe fk_swipe_account; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -496,5 +600,5 @@ ALTER TABLE ONLY public.swipe
 -- PostgreSQL database dump complete
 --
 
-\unrestrict OVb1aVb7QCzD7XcKB5F72eJyrJmYf7wW52IQhXjoA8fcpEz5LGjBJS8byKClPCh
+\unrestrict BD7rBKEeS9Z1Q6h86uCxA7EXlnAYZVu4pisTfEYM4CHUZMmdkPXLgDc7qBOORwc
 
